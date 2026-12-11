@@ -1,1 +1,271 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="A local-first DJ playlist optimization project based on tempo and harmonic compatibility.">
+
+    <title>DJ Playlist Optimizer</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #0b1018;
+            --surface: #141c28;
+            --border: #293546;
+            --text: #f1f5f9;
+            --muted: #a8b5c7;
+            --accent: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: min(1080px, 90%);
+            margin-inline: auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .status {
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 4px 14px;
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .hero {
+            padding: 90px 0 65px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 850px;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin: 24px 0;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 0;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        .hero p {
+            max-width: 680px;
+            font-size: 1.15rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(min(240px, 100%), 1fr)
+            );
+            gap: 20px;
+            padding-bottom: 64px;
+        }
+
+        .feature {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 26px;
+        }
+
+        .feature-number {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .feature h3 {
+            margin: 12px 0;
+        }
+
+        .feature p {
+            margin-bottom: 0;
+        }
+
+        .attribution {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 64px;
+        }
+
+        a {
+            color: var(--accent);
+            text-underline-offset: 4px;
+        }
+
+        a:hover {
+            color: #bbf7d0;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 55px 0 40px;
+            }
+
+            .features {
+                padding-bottom: 40px;
+            }
+
+            .attribution {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container" aria-label="Project header">
+            <span class="brand">DJ Playlist Optimizer</span>
+            <span class="status">In development</span>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="eyebrow">
+                Music technology / DJ tools
+            </span>
+
+            <h1>
+                Better playlists.<br>
+                Smoother transitions.
+            </h1>
+
+            <p>
+                DJ Playlist Optimizer is a local-first software
+                project designed to help DJs organize playlists
+                using tempo, musical key and harmonic
+                compatibility.
+            </p>
+
+            <p>
+                Currently under development.
+                The features below describe planned capabilities.
+            </p>
+        </section>
+
+        <section class="features" aria-label="Planned features">
+            <article class="feature">
+                <span class="feature-number">01 / TEMPO</span>
+                <h3>BPM compatibility</h3>
+                <p>
+                    Evaluate tempo differences and half-time
+                    or double-time relationships between tracks.
+                </p>
+            </article>
+
+            <article class="feature">
+                <span class="feature-number">02 / HARMONY</span>
+                <h3>Harmonic mixing</h3>
+                <p>
+                    Organize musical transitions using key
+                    compatibility and Camelot notation.
+                </p>
+            </article>
+
+            <article class="feature">
+                <span class="feature-number">03 / PRIVACY</span>
+                <h3>Local-first processing</h3>
+                <p>
+                    Keep the optimization engine independent
+                    of streaming platforms and external
+                    metadata services.
+                </p>
+            </article>
+        </section>
+
+        <section class="attribution" id="attribution">
+            <span class="eyebrow">Music metadata</span>
+
+            <h2>Metadata attribution</h2>
+
+            <p>
+                DJ Playlist Optimizer is evaluating the
+                GetSongBPM API as an optional source of
+                tempo and musical key information.
+            </p>
+
+            <p>
+                BPM and musical key metadata provider:
+                <a href="https://getsongbpm.com/">
+                    GetSongBPM
+                </a>.
+            </p>
+
+            <p>
+                API integration is pending validation.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                DJ Playlist Optimizer &copy; 2026.
+                Independent software project.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
